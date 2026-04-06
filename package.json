@@ -8,19 +8,26 @@
     "build": "tsc",
     "watch": "tsc -w",
     "test": "jest",
-    "cdk": "cdk"
+    "cdk": "cdk",
+    "synth:sam": "cdk synth --no-staging > template.yaml",
+    "sam:local": "sam local invoke HelloHandler",
+    "sam:local:api": "esbuild src/handler/*.ts --bundle --platform=node --outdir=dist/handler --format=cjs --external:aws-sdk && cdk synth && cdk synth --no-staging > template.yaml && sam local start-api",
+    "build:lambda": "esbuild src/handler/*.ts --bundle --platform=node --outfile=dist/handler/*.js",
+    "build:all": "esbuild src/handler/*.ts --bundle --platform=node --outdir=dist/handler --format=cjs --external:aws-sdk"
   },
   "devDependencies": {
     "@types/jest": "^30",
     "@types/node": "^24.10.1",
+    "aws-cdk": "2.1114.1",
+    "esbuild": "^0.28.0",
     "jest": "^30",
     "ts-jest": "^29",
-    "aws-cdk": "2.1114.1",
     "ts-node": "^10.9.2",
     "typescript": "~5.9.3"
   },
   "dependencies": {
     "aws-cdk-lib": "^2.244.0",
-    "constructs": "^10.5.0"
+    "constructs": "^10.5.0",
+    "zod": "^4.3.6"
   }
 }
